@@ -1,28 +1,30 @@
-import hamburguesa from "/images/hamburguesa.png";
-import hamburguesaConQueso from "./assets/hamburguesa-con-queso.png";
-import Titulo from './Titulo';
-import Curso from './Curso';
+import { useState } from "react";
+import CiclosDeVida from "./Clase2/CiclosDeVida";
+import Estados from "./Clase2/Estados";
+import Eventos from "./Clase2/Eventos";
+import Layout from "./Clase2/Layout";
+import Renderizacion from "./Clase2/Renderizacion";
 
 function App() {
-  let nombreCurso = "React.JS Developer";
-  let contenidoCurso = "Domina la librería JavaScript más demandada en la industria para el desarrollo front end y construye un proyecto con las mejores prácticas del mercado laboral.";
-  let precioCurso = 250000;
+  const [visible, setVisible] = useState(true);
+
+  const desmontar = () => {
+    setVisible(false);
+  }
 
   return (
-    <div className="container my-5">
-      <div className="row">
-        <div className="col">
-          <Titulo nombre={"Educación IT"} />
-          <Curso name={nombreCurso} content={contenidoCurso} price={precioCurso} rating={4.64} />
-          <div>
-            <img src={hamburguesa} alt="Hamburguesa" width={200} />
-            <img src={hamburguesaConQueso} alt="Hamburguesa con Queso" width={200} />
-            <img src={"/images/mcfiesta.png"} alt="McFiesta" width={200} />
-            <img src={"https://api-middleware-mcd.mcdonaldscupones.com/media/image/product$krXm2g5T/200/200/original?country=ar"} alt="Doble Carne Doble Queso" width={200} />
-          </div>
-        </div>
-      </div>
-    </div>
+    <>
+      {/* <Renderizacion /> */}
+      {/* <Layout colorFuente={"text-white"}>
+        <h1>Educación IT</h1>
+        <h3>Curso de React JS</h3>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Modi repudiandae, temporibus unde animi distinctio dolorem? Excepturi totam repellat blanditiis quia maxime quisquam fuga fugit mollitia consequuntur ducimus. Temporibus, repellendus nemo.</p>
+      </Layout> */}
+      {/* <Estados /> */}
+      {/* <Eventos /> */}
+      {visible ? <CiclosDeVida mensaje={"HOLA! COMO ESTAS!"} /> : ""}
+      <button className="btn btn-primary" onClick={desmontar}>Desmontar</button>
+    </>
   )
 }
 
