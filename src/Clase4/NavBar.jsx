@@ -1,24 +1,38 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom"
+import { ThemeContext } from "../Clase5/context/ThemeContext";
 
 const NavBar = () => {
+    const {darkMode, darkModeToggle} = useContext(ThemeContext);
+
     return (
-        <ul className="nav">
-            <li className="nav-item">
-                <Link className="nav-link text-dark" to={"/productos"}>Productos</Link>
-            </li>
-            <li className="nav-item">
-                <Link className="nav-link text-dark" to={"/productos/hamburguesas"}>Hamburguesas</Link>
-            </li>
-            <li className="nav-item">
-                <Link className="nav-link text-dark" to={"/productos/sandwiches-de-pollo"}>Sandwiches de Pollo</Link>
-            </li>
-            <li className="nav-item">
-                <Link className="nav-link text-dark" to={"/familia"}>En Familia</Link>
-            </li>
-            <li className="nav-item">
-                <Link className="nav-link text-dark" to={"/recetas"}>Recetas del Futuro</Link>
-            </li>
-        </ul>
+        <>
+        <div>
+            <ul className="nav">
+                <li className="nav-item">
+                    <Link className={`nav-link ${darkMode ? "text-white" : "text-dark"}`} to={"/productos"}>Productos</Link>
+                </li>
+                <li className="nav-item">
+                    <Link className={`nav-link ${darkMode ? "text-white" : "text-dark"}`} to={"/productos/hamburguesas"}>Hamburguesas</Link>
+                </li>
+                <li className="nav-item">
+                    <Link className={`nav-link ${darkMode ? "text-white" : "text-dark"}`} to={"/productos/sandwiches-de-pollo"}>Sandwiches de Pollo</Link>
+                </li>
+                <li className="nav-item">
+                    <Link className={`nav-link ${darkMode ? "text-white" : "text-dark"}`} to={"/familia"}>En Familia</Link>
+                </li>
+                <li className="nav-item">
+                    <Link className={`nav-link ${darkMode ? "text-white" : "text-dark"}`} to={"/recetas"}>Recetas del Futuro</Link>
+                </li>
+                <li className="nav-item">
+                    <div className="form-check form-switch">
+                        <input className="form-check-input" type="checkbox" role="switch" checked={darkMode} onChange={darkModeToggle} />
+                        <label className="form-check-label"> Modo Oscuro</label>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        </>
     )
 }
 

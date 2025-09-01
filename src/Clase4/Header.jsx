@@ -1,9 +1,13 @@
+import { useContext } from "react"
 import Logo from "./Logo"
 import NavBar from "./NavBar"
+import { ThemeContext } from "../Clase5/context/ThemeContext"
 
 const Header = () => {
+    const {darkMode} = useContext(ThemeContext);
+
     return (
-        <div className="container my-5">
+        <div className={`container my-5 ${darkMode ? "text-white bg-dark" : "text-dark bg-white"}`}>
             <div className="row">
                 <div className="col-md-1">
                     <Logo />
