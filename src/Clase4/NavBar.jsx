@@ -25,6 +25,9 @@ const NavBar = () => {
                     <Link className={`nav-link ${darkMode ? "text-white" : "text-dark"}`} to={"/recetas"}>Recetas del Futuro</Link>
                 </li>
                 <li className="nav-item">
+                    <Link className={`nav-link ${darkMode ? "text-white" : "text-dark"}`} to={"/carrito"}>Carrito</Link>
+                </li>
+                <li className="nav-item">
                     <div className="form-check form-switch">
                         <input className="form-check-input" type="checkbox" role="switch" checked={darkMode} onChange={darkModeToggle} />
                         <label className="form-check-label"> Modo Oscuro</label>

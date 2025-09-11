@@ -46,7 +46,7 @@ const Productos = () => {
                         <div key={item.id} className="col-md-3">
                             <Link to={"/producto/" + item.id} className="text-decoration-none">
                                 <div className="card border-0 shadow p-3 mb-5 bg-body-tertiary rounded">
-                                    <img src={item.imagen} className="card-img-top" alt={item.nombre} />
+                                    <img src={item.imagen} className="img-fluid" alt={item.nombre} />
                                     <div className="card-body text-center">
                                         <p className="card-text fs-5">{item.nombre}</p>
                                         <p className="card-text">${item.precio}</p>
