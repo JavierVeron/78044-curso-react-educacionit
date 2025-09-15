@@ -5,7 +5,7 @@ import EnFamilia from "./Clase4/EnFamilia"
 import RecetasDelFuturo from "./Clase4/RecetasDelFuturo"
 import Producto from "./Clase4/Producto"
 import ThemeProvider from "./Clase5/context/ThemeContext"
-import Carrito from "./Clase7/Carrito"
+import Carrito from "./Clase8/Carrito"
 
 function App() {
   return (

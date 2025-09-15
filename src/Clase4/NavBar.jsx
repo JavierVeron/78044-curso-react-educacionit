@@ -1,9 +1,11 @@
 import { useContext } from "react";
 import { Link } from "react-router-dom"
 import { ThemeContext } from "../Clase5/context/ThemeContext";
+import { useSelector } from "react-redux";
 
 const NavBar = () => {
     const {darkMode, darkModeToggle} = useContext(ThemeContext);
+    const total = useSelector((state) => state.total);
 
     return (
         <>
@@ -25,7 +27,7 @@ const NavBar = () => {
                     <Link className={`nav-link ${darkMode ? "text-white" : "text-dark"}`} to={"/recetas"}>Recetas del Futuro</Link>
                 </li>
                 <li className="nav-item">
-                    <Link className={`nav-link ${darkMode ? "text-white" : "text-dark"}`} to={"/carrito"}>Carrito</Link>
+                    <Link className={`nav-link ${darkMode ? "text-white" : "text-dark"}`} to={"/carrito"}>Carrito <span className="badge text-bg-warning">{total}</span></Link>
                 </li>
                 <li className="nav-item">
                     <div className="form-check form-switch">

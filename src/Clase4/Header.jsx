@@ -7,7 +7,7 @@ const Header = () => {
     const {darkMode} = useContext(ThemeContext);
 
     return (
-        <div className={`container my-5 ${darkMode ? "text-white bg-dark" : "text-dark bg-white"}`}>
+        <div className={`container my-5 ${darkMode ? "text-white bg-dark p-2" : "text-dark bg-white p-2"}`}>
             <div className="row">
                 <div className="col-md-1">
                     <Logo />

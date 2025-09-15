@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import productosJSON from "../assets/productos.json";
 import { useDispatch } from "react-redux";
-import { AGREGAR_PRODUCTO_TYPE } from "../Clase7/redux/CartTypes";
+import { AGREGAR_PRODUCTO } from "../Clase8/redux/CartActions";
+import productosJSON from "../assets/productos.json";
 
 const Producto = () => {
     const [item, setItem] = useState({});
@@ -14,7 +14,7 @@ const Producto = () => {
     }, [id])
 
     const agregarProducto = (id) => {
-        dispatch(AGREGAR_PRODUCTO_TYPE(id));
+        dispatch(AGREGAR_PRODUCTO(id));
     } 
 
     if (!item) {
